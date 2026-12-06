@@ -10,7 +10,21 @@ export default function StudentCard({ obj }: StudentCardProps) {
         <div className="myStudentCard">
             <p>Name: {obj.name}</p>
             <p>ID: {obj.id}</p>
-            <p>CGPA: {obj.cgpa}</p>
+            <p>CGPA: {obj.cgpa.toFixed(2)}</p>
+            <p>
+            Status: {
+                (obj.cgpa >= 3.50) ? ("Excellent") : ("Regular")
+            }
+            </p>
+            <h3>Courses:</h3>
+
+            <ul>
+                {
+                    obj.courses.map((course, index) => (
+                        <li key={index}>{course}</li>
+                    ))
+                }
+            </ul>
         </div>
     )
 }
