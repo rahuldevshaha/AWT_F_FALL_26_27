@@ -1,8 +1,11 @@
+import Navbar from "./components/Navbar.tsx";
+
 function App() {
 
   return (
       <div>
-        <h1>Student Dashboard</h1>
+          <Navbar></Navbar>
+
       </div>
   )
 }
