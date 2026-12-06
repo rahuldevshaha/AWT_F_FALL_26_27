@@ -1,3 +1,5 @@
+import StudentCard from "../components/StudentCard.tsx";
+
 export type Student = {
     name: string,
     id: string,
@@ -38,12 +40,8 @@ export default function Home() {
             <h2>Student List</h2>
 
             {
-                stuArr.map((stu, index) => (
-                    <div key={index}>
-                        <p>Name: {stu.name}</p>
-                        <p>ID: {stu.id}</p>
-                        <p>CGPA: {stu.cgpa}</p>
-                    </div>
+                stuArr.map((stu) => (
+                    <StudentCard key={stu.id} obj={stu}></StudentCard>
                 ))
             }
         </div>
