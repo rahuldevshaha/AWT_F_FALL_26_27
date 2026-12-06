@@ -36,14 +36,23 @@ let stuArr: Student[] = [stu1, stu2, stu3]
 export default function Home() {
 
     return (
-        <div id="students">
+
+        <div className="myDashboard" id="students">
+
             <h2>Student List</h2>
 
-            {
-                stuArr.map((stu) => (
-                    <StudentCard key={stu.id} obj={stu}></StudentCard>
-                ))
-            }
+            <p>Total Students: {stuArr.length}</p>
+
+            <div id="students">
+
+                {
+                    stuArr.map((stu) => (
+                        <StudentCard key={stu.id} obj={stu}></StudentCard>
+                    ))
+                }
+            </div>
+
         </div>
+
     )
 }

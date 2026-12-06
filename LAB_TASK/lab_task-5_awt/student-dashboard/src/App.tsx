@@ -4,7 +4,7 @@ import Home from "./pages/Home.tsx";
 function App() {
 
   return (
-      <div>
+      <div className="myApp" id="home">
           <Navbar></Navbar>
           <Home></Home>
       </div>
