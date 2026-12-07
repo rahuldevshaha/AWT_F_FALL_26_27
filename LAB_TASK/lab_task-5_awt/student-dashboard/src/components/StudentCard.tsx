@@ -1,5 +1,7 @@
 import type { Student } from "../pages/Home"
 import CourseTag from "./CourseTag"
+import StatBadge from "./StatBadge"
+
 
 interface StudentCardProps {
     obj: Student
@@ -15,7 +17,7 @@ export default function StudentCard({ obj }: StudentCardProps) {
             <p>Name: {obj.name}</p>
             <p>ID: {obj.id}</p>
             <p>Major: {obj.major}</p>
-            <p>GPA: {obj.gpa.toFixed(2)}</p>
+            <StatBadge label="GPA" value={obj.gpa.toFixed(2)}></StatBadge>
 
             <p className={(obj.gpa >= 3.50) ? "excellent" : "regular"}>
                 Status: {

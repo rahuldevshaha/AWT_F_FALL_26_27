@@ -1,4 +1,5 @@
 import StudentCard from "../components/StudentCard"
+import StatBadge from "../components/StatBadge.tsx";
 
 export type Student = {
     name: string,
@@ -57,7 +58,7 @@ export default function Home() {
         <div className="myDashboard" id="students">
 
             <h2>Student List</h2>
-            <p>Total Students: {stuArr.length}</p>
+            <StatBadge label="Total Students" value={stuArr.length}></StatBadge>
 
             <div className="myStudentList">
                 {
