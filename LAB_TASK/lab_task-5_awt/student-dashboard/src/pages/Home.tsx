@@ -1,50 +1,65 @@
-import StudentCard from "../components/StudentCard.tsx";
+import StudentCard from "../components/StudentCard"
 
 export type Student = {
     name: string,
     id: string,
-    cgpa: number,
+    avatar: string,
+    gpa: number,
+    major: string,
     courses: string[]
 }
 
 const stu1: Student =
     {
         name: "Rahul",
-        id: "23-12345-1",
-        cgpa: 3.80,
-        courses: ["AWT", "Software Engineering"]
+        id: "24-58397-2",
+        avatar: "/images/av1.jpg",
+        gpa: 3.80,
+        major: "CSE",
+        courses: ["AWT", "Machine Learning"]
     }
 
 const stu2: Student =
     {
-        name: "Sam",
+        name: "Raj",
         id: "23-12346-1",
-        cgpa: 3.95,
-        courses: ["AWT", "Computer Networks"]
+        avatar: "/images/av2.png",
+        gpa: 3.95,
+        major: "CSE",
+        courses: ["AWT", "Computer Network"]
     }
 
 const stu3: Student =
     {
-        name: "Tom",
-        id: "23-12347-1",
-        cgpa: 2.90,
+        name: "Prem",
+        id: "22-12347-2",
+        avatar: "/images/av3.png",
+        gpa: 2.90,
+        major: "EEE",
         courses: ["Database", "AWT"]
     }
 
-let stuArr: Student[] = [stu1, stu2, stu3]
+const stu4: Student =
+    {
+        name: "Rupom",
+        id: "24-12348-3",
+        avatar: "/images/av4.webp",
+        gpa: 3.50,
+        major: "CSE",
+        courses: ["AWT", "Data Science"]
+    }
+
+let stuArr: Student[] = [stu1, stu2, stu3, stu4]
 
 export default function Home() {
 
     return (
-
         <div className="myDashboard" id="students">
 
             <h2>Student List</h2>
-
             <p>Total Students: {stuArr.length}</p>
 
-            <div id="students">
-
+            <div className="myStudentList">
                 {
                     stuArr.map((stu) => (
                         <StudentCard key={stu.id} obj={stu}></StudentCard>
@@ -53,6 +68,5 @@ export default function Home() {
             </div>
 
         </div>
-
     )
 }
