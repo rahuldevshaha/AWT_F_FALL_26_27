@@ -11,7 +11,7 @@ export default function StudentCard({ obj }: StudentCardProps) {
             <p>Name: {obj.name}</p>
             <p>ID: {obj.id}</p>
             <p>CGPA: {obj.cgpa.toFixed(2)}</p>
-            <p>
+            <p className={(obj.cgpa >= 3.50) ? "excellent" : "regular"}>
             Status: {
                 (obj.cgpa >= 3.50) ? ("Excellent") : ("Regular")
             }

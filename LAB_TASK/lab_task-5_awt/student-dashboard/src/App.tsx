@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar.tsx";
 import Home from "./pages/Home.tsx";
+import '../src/assets/css/App.css'
 
 function App() {
 
