@@ -1,4 +1,4 @@
-import Navbar from "./components/Navbar.tsx";
+import DashboardHeader from "./components/DashboardHeader.tsx";
 import Home from "./pages/Home.tsx";
 import '../src/assets/css/App.css'
 
@@ -6,7 +6,7 @@ function App() {
 
   return (
       <div className="myApp" id="home">
-          <Navbar></Navbar>
+          <DashboardHeader></DashboardHeader>
           <Home></Home>
       </div>
   )
