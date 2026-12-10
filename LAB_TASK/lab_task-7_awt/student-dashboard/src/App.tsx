@@ -3,35 +3,19 @@ import Home from "./pages/Home.tsx";
 import '../src/assets/css/App.css'
 import Footer from "./components/Footer.tsx";
 import SearchBar from "./components/SearchBar"
-import { useEffect, useState } from "react"
-import { stuArr } from "./pages/Home"
-import type { Student } from "./pages/Home"
+import { useEffect } from "react"
 import SortControls from "./components/SortControls"
 import { useContext } from "react"
 import { ThemeContext } from "./store/ThemeContext"
-
+import { StudentContext } from "./store/StudentContext"
 
 
 function App() {
 
-    let [students, setStudents] = useState<Student[]>([])
-    let [loading, setLoading] = useState<boolean>(true)
-    let [query, setQuery] = useState<string>("")
-    let [favoriteIds, setFavoriteIds] = useState<string[]>([])
-    let [sort, setSort] = useState<string>("default")
 
+    let { students, loading, query, sort } = useContext(StudentContext)
 
     let { theme } = useContext(ThemeContext)
-    useEffect(() => {
-
-        const timer = setTimeout(() => {
-            setStudents(stuArr)
-            setLoading(false)
-        }, 1500)
-
-        return () => clearTimeout(timer)
-
-    }, [])
 
 
 
@@ -48,14 +32,6 @@ function App() {
     }, [filteredStudents.length])
 
 
-    function updateFavorite(id: string, isFavorite: boolean) {
-        if (isFavorite) {
-            setFavoriteIds((ids) => [...ids, id])
-        }
-        else {
-            setFavoriteIds((ids) => ids.filter((i) => i !== id))
-        }
-    }
 
 
     let sortedStudents = [...filteredStudents]
@@ -71,25 +47,18 @@ function App() {
 
   return (
       <div className={`myApp ${theme}`} id="home">
-          <DashboardHeader favoriteCount={favoriteIds.length}></DashboardHeader>
+          <DashboardHeader></DashboardHeader>
 
           {
               (loading) ? (
                   <div className="mySpinner"></div>
               ) : (
                   <>
-                      <SearchBar
-                          query={query}
-                          setQuery={setQuery}
-                      ></SearchBar>
+                      <SearchBar></SearchBar>
 
-                      <SortControls setSort={setSort}></SortControls>
+                      <SortControls></SortControls>
 
-                      <Home
-                          students={sortedStudents}
-                          favoriteIds={favoriteIds}
-                          updateFavorite={updateFavorite}
-                      ></Home>
+                      <Home students={sortedStudents}></Home>
                   </>
               )
           }

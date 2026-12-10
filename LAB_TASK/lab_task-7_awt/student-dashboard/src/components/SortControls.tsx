@@ -1,8 +1,9 @@
-interface SortControlsProps {
-    setSort: (value: string) => void
-}
+import { useContext } from "react"
+import { StudentContext } from "../store/StudentContext"
 
-export default function SortControls({ setSort }: SortControlsProps) {
+export default function SortControls() {
+
+    let { setSort } = useContext(StudentContext)
 
     return (
         <div className="mySortControls">

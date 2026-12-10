@@ -1,9 +1,9 @@
-interface SearchBarProps {
-    query: string,
-    setQuery: (value: string) => void
-}
+import { useContext } from "react"
+import { StudentContext } from "../store/StudentContext"
 
-export default function SearchBar({ query, setQuery }: SearchBarProps) {
+export default function SearchBar() {
+
+    let { query, setQuery } = useContext(StudentContext)
 
     return (
         <div className="mySearchBar">

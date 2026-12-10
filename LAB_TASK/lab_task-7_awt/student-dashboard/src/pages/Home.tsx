@@ -54,11 +54,11 @@ const stu4: Student = {
 export let stuArr: Student[] = [stu1, stu2, stu3, stu4]
 
 interface HomeProps {
-    students: Student[],
-    favoriteIds: string[],
-    updateFavorite: (id: string, isFavorite: boolean) => void
+    students: Student[]
 }
-export default function Home({ students, favoriteIds, updateFavorite }: HomeProps) {
+
+export default function Home({ students }: HomeProps) {
+
     return (
         <div className="myDashboard" id="students">
 
@@ -68,12 +68,7 @@ export default function Home({ students, favoriteIds, updateFavorite }: HomeProp
             <div className="myStudentList">
                 {
                     students.map((stu) => (
-                        <StudentCard
-                            key={stu.id}
-                            obj={stu}
-                            favorite={favoriteIds.includes(stu.id)}
-                            updateFavorite={updateFavorite}
-                        ></StudentCard>
+                        <StudentCard key={stu.id} obj={stu}></StudentCard>
                     ))
                 }
             </div>

@@ -203,19 +203,19 @@ margin-left: 10px;
 
 
 
+
+
 .myApp {
     display: flow-root;
 }
 
 .myApp.light {
     background-color: #f1f5f9;
-    /*color: #1e293b;*/
     min-height: 100vh;
 }
 
 .myApp.dark {
     background-color: #0f172a;
-    /*color: #f8fafc;*/
     min-height: 100vh;
 }
 

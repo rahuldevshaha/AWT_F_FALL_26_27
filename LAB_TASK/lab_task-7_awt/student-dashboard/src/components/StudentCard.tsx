@@ -1,20 +1,20 @@
 import type { Student } from "../pages/Home"
 import CourseTag from "./CourseTag"
 import StatBadge from "./StatBadge"
-import { useState } from "react"
-
+import { useContext } from "react"
+import { StudentContext } from "../store/StudentContext"
 
 interface StudentCardProps {
-    obj: Student,
-    favorite: boolean,
-    updateFavorite: (id: string, isFavorite: boolean) => void
+    obj: Student
 }
 
-export default function StudentCard({ obj, favorite, updateFavorite }: StudentCardProps) {
-    let [isFavorite, setIsFavorite] = useState<boolean>(favorite)
+export default function StudentCard({ obj }: StudentCardProps) {
+
+    let { favoriteIds, updateFavorite } = useContext(StudentContext)
+
+    let isFavorite = favoriteIds.includes(obj.id)
 
     function toggleFavorite() {
-        setIsFavorite(!isFavorite)
         updateFavorite(obj.id, !isFavorite)
     }
 
