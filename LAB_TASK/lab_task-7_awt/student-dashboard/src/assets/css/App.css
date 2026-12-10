@@ -248,3 +248,71 @@ margin-left: 10px;
 .myApp.dark .regular, .myApp.dark  .excellent{
     color: black;
 }
+
+
+
+
+
+.myAddStudentForm {
+    width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 2px solid #62e5ea;
+    border-radius: 10px;
+    background-color: #f3eded;
+}
+
+.myAddStudentForm h2 {
+    text-align: center;
+}
+
+.myAddStudentForm form {
+    display: flex;
+    flex-direction: column;
+}
+
+.myAddStudentForm label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.myAddStudentForm input {
+    padding: 8px;
+    margin-top: 5px;
+    border: 2px solid #b0ea9e;
+    border-radius: 5px;
+}
+
+.myAddStudentForm button {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #e87e3c;
+    color: #02040a;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.myError {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.myApp.dark .myAddStudentForm {
+    color: #ded5d5;
+    background-color: #49556e;
+}
+
+
+
+.myApp.dark .myError {
+    color: #e87e3c;
+    background-color: #49556e;
+}
+
+.myApp.dark .myAddStudentForm input {
+background: rgba(228, 233, 239, 0.38);
+
+}

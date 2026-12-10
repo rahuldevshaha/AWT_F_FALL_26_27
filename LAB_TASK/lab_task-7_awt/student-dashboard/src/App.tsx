@@ -8,7 +8,7 @@ import SortControls from "./components/SortControls"
 import { useContext } from "react"
 import { ThemeContext } from "./store/ThemeContext"
 import { StudentContext } from "./store/StudentContext"
-
+import AddStudentForm from "./components/AddStudentForm"
 
 function App() {
 
@@ -54,6 +54,7 @@ function App() {
                   <div className="mySpinner"></div>
               ) : (
                   <>
+                      <AddStudentForm></AddStudentForm>
                       <SearchBar></SearchBar>
 
                       <SortControls></SortControls>
