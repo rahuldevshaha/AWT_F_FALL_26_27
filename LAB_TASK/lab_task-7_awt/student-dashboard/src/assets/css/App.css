@@ -316,3 +316,10 @@ margin-left: 10px;
 background: rgba(228, 233, 239, 0.38);
 
 }
+
+.mySuccess {
+    color: #0cf643;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
