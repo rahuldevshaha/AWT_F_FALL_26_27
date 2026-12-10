@@ -2,7 +2,7 @@ import DashboardHeader from "./components/DashboardHeader.tsx";
 import Home from "./pages/Home.tsx";
 import '../src/assets/css/App.css'
 import Footer from "./components/Footer.tsx";
-
+import SearchBar from "./components/SearchBar"
 import { useEffect, useState } from "react"
 import { stuArr } from "./pages/Home"
 import type { Student } from "./pages/Home"
@@ -11,6 +11,7 @@ function App() {
 
     let [students, setStudents] = useState<Student[]>([])
     let [loading, setLoading] = useState<boolean>(true)
+    let [query, setQuery] = useState<string>("")
 
     useEffect(() => {
 
@@ -23,6 +24,11 @@ function App() {
 
     }, [])
 
+    let filteredStudents = students.filter((stu) =>
+        stu.name.toLowerCase().includes(query.toLowerCase()) ||
+        stu.major.toLowerCase().includes(query.toLowerCase())
+    )
+
   return (
       <div className="myApp" id="home">
           <DashboardHeader></DashboardHeader>
@@ -30,7 +36,10 @@ function App() {
               (loading) ? (
                   <div className="mySpinner"></div>
               ) : (
-                  <Home students={students}></Home>
+                  <>
+                      <SearchBar query={query} setQuery={setQuery}></SearchBar>
+                      <Home students={filteredStudents}></Home>
+                  </>
               )
           }
           <Footer></Footer>

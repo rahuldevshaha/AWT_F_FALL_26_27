@@ -27,7 +27,7 @@ const stu2: Student = {
         avatar: "/images/av2.png",
         gpa: 3.95,
         credit: 120,
-        major: "CSE",
+        major: "IPE",
         courses: ["AWT", "Computer Network"]
     }
 
@@ -47,7 +47,7 @@ const stu4: Student = {
         avatar: "/images/av4.webp",
         gpa: 3.50,
         credit: 88,
-        major: "CSE",
+        major: "BBA",
         courses: ["AWT", "Data Science"]
     }
 

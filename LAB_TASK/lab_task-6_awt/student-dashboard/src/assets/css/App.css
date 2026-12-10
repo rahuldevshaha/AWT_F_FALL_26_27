@@ -149,3 +149,15 @@ text-align: center;
         transform: rotate(360deg);
     }
 }
+
+.mySearchBar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mySearchBar input{
+    padding: 10px 90px;
+    border-radius: 10px;
+    border: 2px solid deepskyblue;
+}
