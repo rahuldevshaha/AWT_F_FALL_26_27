@@ -13,7 +13,8 @@ interface StudentContextData {
     sort: string,
     setSort: (value: string) => void,
     favoriteIds: string[],
-    updateFavorite: (id: string, isFavorite: boolean) => void
+    updateFavorite: (id: string, isFavorite: boolean) => void,
+    removeStudent: (id: string) => void
 }
 
 export const StudentContext = createContext<StudentContextData>({
@@ -25,11 +26,12 @@ export const StudentContext = createContext<StudentContextData>({
     sort: "default",
     setSort: () => {},
     favoriteIds: [],
-    updateFavorite: () => {}
+    updateFavorite: () => {},
+    removeStudent: () => {}
 })
 
 interface StudentProviderProps {
-    children: ReactNode
+    children: ReactNode,
 }
 
 export default function StudentProvider({ children }: StudentProviderProps) {
@@ -43,13 +45,32 @@ export default function StudentProvider({ children }: StudentProviderProps) {
     useEffect(() => {
 
         const timer = setTimeout(() => {
-            setStudents(stuArr)
+
+            const savedStudents = localStorage.getItem("students")
+
+            if (savedStudents !== null) {
+                setStudents(JSON.parse(savedStudents))
+            }
+            else {
+                setStudents(stuArr)
+            }
+
             setLoading(false)
+
         }, 1500)
 
         return () => clearTimeout(timer)
 
     }, [])
+
+
+    useEffect(() => {
+
+        if (!loading) {
+            localStorage.setItem("students", JSON.stringify(students))
+        }
+
+    }, [students, loading])
 
     function updateFavorite(id: string, isFavorite: boolean) {
         if (isFavorite) {
@@ -58,6 +79,13 @@ export default function StudentProvider({ children }: StudentProviderProps) {
         else {
             setFavoriteIds((ids) => ids.filter((i) => i !== id))
         }
+    }
+
+    function removeStudent(id: string) {
+
+        setStudents(students.filter((stu) => stu.id !== id))
+
+        setFavoriteIds(favoriteIds.filter((i) => i !== id))
     }
 
     return (
@@ -70,7 +98,8 @@ export default function StudentProvider({ children }: StudentProviderProps) {
             sort,
             setSort,
             favoriteIds,
-            updateFavorite
+            updateFavorite,
+            removeStudent
         }}>
             {children}
         </StudentContext.Provider>

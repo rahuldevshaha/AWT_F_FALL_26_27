@@ -323,3 +323,19 @@ background: rgba(228, 233, 239, 0.38);
     border-radius: 5px;
     text-align: center;
 }
+
+
+
+.myRemoveStudent {
+    background-color: red;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.myRemoveStudent:hover {
+    background-color: darkred;
+}

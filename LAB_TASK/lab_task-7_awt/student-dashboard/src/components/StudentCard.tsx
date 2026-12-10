@@ -10,8 +10,7 @@ interface StudentCardProps {
 
 export default function StudentCard({ obj }: StudentCardProps) {
 
-    let { favoriteIds, updateFavorite } = useContext(StudentContext)
-
+    let { favoriteIds, updateFavorite, removeStudent } = useContext(StudentContext)
     let isFavorite = favoriteIds.includes(obj.id)
 
     function toggleFavorite() {
@@ -24,6 +23,10 @@ export default function StudentCard({ obj }: StudentCardProps) {
             <img className="myAvatar" src={obj.avatar} alt={obj.name}></img>
             <button className={(isFavorite) ? "myFavoriteActive" : "myFavorite"} onClick={toggleFavorite}>
                 {(isFavorite) ? "★ Favorite" : "☆ Favorite"}
+            </button>
+            <button className="myRemoveStudent"
+                    onClick={() => removeStudent(obj.id)}>
+                Remove Student
             </button>
             <p><b>Name:</b> {obj.name}</p>
             <p><b>ID:</b> {obj.id}</p>
