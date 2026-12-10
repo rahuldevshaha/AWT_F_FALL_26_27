@@ -6,6 +6,10 @@ import SearchBar from "./components/SearchBar"
 import { useEffect, useState } from "react"
 import { stuArr } from "./pages/Home"
 import type { Student } from "./pages/Home"
+import SortControls from "./components/SortControls"
+
+
+
 
 function App() {
 
@@ -13,7 +17,7 @@ function App() {
     let [loading, setLoading] = useState<boolean>(true)
     let [query, setQuery] = useState<string>("")
     let [favoriteIds, setFavoriteIds] = useState<string[]>([])
-
+    let [sort, setSort] = useState<string>("default")
 
     useEffect(() => {
 
@@ -39,7 +43,7 @@ function App() {
         document.title = `Dashboard — ${filteredStudents.length} Students`
 
     }, [filteredStudents.length])
-    
+
 
     function updateFavorite(id: string, isFavorite: boolean) {
         if (isFavorite) {
@@ -50,6 +54,18 @@ function App() {
         }
     }
 
+
+    let sortedStudents = [...filteredStudents]
+
+    if (sort === "name") {
+        sortedStudents.sort((a, b) => a.name.localeCompare(b.name))
+    }
+    else if (sort === "gpa") {
+        sortedStudents.sort((a, b) => b.gpa - a.gpa)
+    }
+
+
+
   return (
       <div className="myApp" id="home">
           <DashboardHeader favoriteCount={favoriteIds.length}></DashboardHeader>
@@ -59,9 +75,15 @@ function App() {
                   <div className="mySpinner"></div>
               ) : (
                   <>
-                      <SearchBar query={query} setQuery={setQuery}></SearchBar>
+                      <SearchBar
+                          query={query}
+                          setQuery={setQuery}
+                      ></SearchBar>
+
+                      <SortControls setSort={setSort}></SortControls>
+
                       <Home
-                          students={filteredStudents}
+                          students={sortedStudents}
                           favoriteIds={favoriteIds}
                           updateFavorite={updateFavorite}
                       ></Home>
