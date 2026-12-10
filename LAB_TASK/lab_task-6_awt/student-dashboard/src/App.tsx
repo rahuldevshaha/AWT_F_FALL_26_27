@@ -26,10 +26,20 @@ function App() {
 
     }, [])
 
+
+
     let filteredStudents = students.filter((stu) =>
         stu.name.toLowerCase().includes(query.toLowerCase()) ||
         stu.major.toLowerCase().includes(query.toLowerCase())
     )
+
+
+    useEffect(() => {
+
+        document.title = `Dashboard — ${filteredStudents.length} Students`
+
+    }, [filteredStudents.length])
+    
 
     function updateFavorite(id: string, isFavorite: boolean) {
         if (isFavorite) {
