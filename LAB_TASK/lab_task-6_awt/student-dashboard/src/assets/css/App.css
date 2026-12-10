@@ -1,0 +1,151 @@
+
+:root {
+    --font-size: 15px;
+    --side-margin: 20px;
+    --side-radius: 5px;
+    --avater-size: 80px;
+    --avater-radius: 50%;
+    --container-padding: 13px;
+    --font-color: black
+}
+
+
+.myHeader {
+    background: #b0ea9e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--container-padding);
+    margin: var(--side-margin);
+    border-radius: var(--side-radius);
+    font-size: var(--font-size);
+
+}
+
+.myHeader h2, .myHeader p{
+text-align: center;
+    margin: 7px;
+}
+
+.myNavbar{
+    padding: 14px;
+}
+
+.myNavbar a{
+    text-decoration: none;
+    color: var(--font-color);
+    padding: 4px 10px;
+    background: #eab987;
+    margin: 10px;
+    border-radius: 7px;
+}
+
+.myNavbar a:hover{
+    text-decoration: underline;
+    color: #0e0f10;
+    background: aqua;
+}
+
+
+
+.myDashboard{
+    background: #afc3da;
+    margin: var(--side-margin);
+    border-radius: var(--side-radius);
+    padding: var(--container-padding);
+    font-size: var(--font-size);
+
+}
+
+.myDashboard h2{
+    padding: 10px  0;
+}
+
+.myStudentCard {
+    background: #eab987;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    align-items: center;
+    border-radius: 7px;
+    gap: 5px;
+}
+
+.myStudentList{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.myAvatar{
+    width: var(--avater-size);
+    height: var(--avater-size);
+    border-radius: var(--avater-radius);
+    background: #e5ce7f;
+
+}
+
+
+
+
+
+.excellent{
+    background: lawngreen;
+    border-radius: 30px;
+    padding: 5px 10px;
+}
+
+.regular{
+    background: yellow ;
+    border-radius: 30px;
+    padding: 5px 10px;
+
+}
+
+.myCourseTag{
+    background: #5972ee;
+    border-radius: 30px;
+    padding: 5px 10px;
+    margin: 0 5px;
+
+}
+
+.myCourseList {
+    margin: 7px;
+}
+
+.footer-container{
+    background: #b0ea9e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--container-padding);
+    margin: var(--side-margin);
+    border-radius: var(--side-radius);
+}
+
+
+.mySpinner {
+    width: 40px;
+    height: 40px;
+    border: 5px solid lightgray;
+    border-top: 5px solid blue;
+    border-radius: 50%;
+    margin: 50px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
