@@ -2,7 +2,7 @@
 const Footer = () => {
     return (
         <div className="footer-container">
-            All Right Reserved by AIUB. Copyright 2026
+            All Right Reserved by AIUB AWT Course. Copyright 2026
         </div>
     );
 };

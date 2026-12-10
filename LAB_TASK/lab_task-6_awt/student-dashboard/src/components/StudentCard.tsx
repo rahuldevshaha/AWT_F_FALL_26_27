@@ -31,8 +31,11 @@ export default function StudentCard({ obj, favorite, updateFavorite }: StudentCa
             <StatBadge label="GPA" value={obj.gpa.toFixed(2)}></StatBadge>
             <StatBadge label="CREDITS" value={obj.credit}></StatBadge>
 
-            <p className={(obj.gpa >= 3.50) ? "excellent" : "regular"}>
-                <b>Status:</b> {(obj.gpa >= 3.50) ? ("Excellent") : ("Regular")}</p>
+            <p><b>Status: </b>
+                <span className={(obj.gpa >= 3.50) ? "excellent" : "regular"}>
+                    {(obj.gpa >= 3.50) ? ("Excellent") : ("Regular")}
+                </span>
+            </p>
 
             <h3>Courses:</h3>
             <div className="myCourseList">
