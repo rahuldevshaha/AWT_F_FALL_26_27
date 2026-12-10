@@ -12,6 +12,8 @@ function App() {
     let [students, setStudents] = useState<Student[]>([])
     let [loading, setLoading] = useState<boolean>(true)
     let [query, setQuery] = useState<string>("")
+    let [favoriteIds, setFavoriteIds] = useState<string[]>([])
+
 
     useEffect(() => {
 
@@ -29,16 +31,30 @@ function App() {
         stu.major.toLowerCase().includes(query.toLowerCase())
     )
 
+    function updateFavorite(id: string, isFavorite: boolean) {
+        if (isFavorite) {
+            setFavoriteIds((ids) => [...ids, id])
+        }
+        else {
+            setFavoriteIds((ids) => ids.filter((i) => i !== id))
+        }
+    }
+
   return (
       <div className="myApp" id="home">
-          <DashboardHeader></DashboardHeader>
+          <DashboardHeader favoriteCount={favoriteIds.length}></DashboardHeader>
+
           {
               (loading) ? (
                   <div className="mySpinner"></div>
               ) : (
                   <>
                       <SearchBar query={query} setQuery={setQuery}></SearchBar>
-                      <Home students={filteredStudents}></Home>
+                      <Home
+                          students={filteredStudents}
+                          favoriteIds={favoriteIds}
+                          updateFavorite={updateFavorite}
+                      ></Home>
                   </>
               )
           }
